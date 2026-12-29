@@ -4,11 +4,13 @@ public class StaticVar {
     public static void main(String[] args)
     {
         StaticVar s1 = new StaticVar();
-        s1.x = 999;
+        //s1.x = 999;
 
         StaticVar s2 = new StaticVar();
 
-        System.out.println(s2.x + "..." + s2.y);
+        //System.out.println(s2.x + "..." + s2.y);
+
+        System.out.println(s1 + "..." + s2);
 
     }
 }

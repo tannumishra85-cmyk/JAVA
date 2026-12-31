@@ -1,34 +1,64 @@
+import java.util.Scanner;
+
 public class Calculator1
 {
     public static void main(String[] args)
     {
-        add(10,20);
-        sub(500, 30);
-        mul(100, 56);
-        div(12, 4);
-        div(123,0);
-    }
+        Scanner sc = new Scanner(System.in);
 
-    public static void add(int number1, int number2)
-    {
-        System.out.println("Sum of "+ number1 + " " + number2 + " is : " + (number1+number2));
-    }
+        System.out.println("Enter operator (+, - , * , / , %) : ");
+        char op = sc.next().trim().charAt(0);
 
-    public static void sub(int number1, int number2)
-    {
-        System.out.println("Difference of "+ number1 + " " + number2 + " is : " + (number1-number2));
-    }
+        switch (op) 
+        {
+            case '+':
+                System.out.println("Enter two number : ");
+                int a = sc.nextInt();
+                int b = sc.nextInt();
+                System.out.println("Sum is : " + (a+b));
+                break;
 
-    public static void mul(int number1, int number2)
-    {
-        System.out.println("Product of "+ number1 + " " + number2 + " is : " + (number1*number2));
-    }
+            case '-':
+                System.out.println("Enter two number : ");
+                a = sc.nextInt();
+                b = sc.nextInt();
+                System.out.println("Difference is : " + (a-b));
+                break;
+            
+            case '*':
+                System.out.println("Enter two number : ");
+                a = sc.nextInt();
+                b = sc.nextInt();
+                System.out.println("Sum is : " + (a*b));
+                break;
+            
+            case '/':
+                System.out.println("Enter two number : ");
+                a = sc.nextInt();
+                b = sc.nextInt();
+                if(b != 0)
+                    System.out.println("Quoteint : " + (a/b));
+                else
+                    System.out.println("Division by 0 is not possible");
+                break;
+        
+            case '%':
+                System.out.println("Enter two number : ");
+                a = sc.nextInt();
+                b = sc.nextInt();
+                if(b != 0)
+                    System.out.println("Remainder : " + (a%b));
+                else
+                    System.out.println("Division by 0 is not possible");
+                break;
+        
+        
+            default:
+                System.out.println("Invalid operator");
+                break;
+        }
 
-    public static void div(int number1, int number2)
-    {
-        if(number2 == 0)
-            System.out.println("Division by 0 : Not defined");
-        else
-            System.out.println("Division of "+ number1 + " " + number2 + " is : " + (number1/number2));
+    sc.close();
+        
     }
 }
